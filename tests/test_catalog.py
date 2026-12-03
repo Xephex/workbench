@@ -92,6 +92,12 @@ class OfferTest(unittest.TestCase):
         cpu_selected = [m.id for m in catalog.recommended(catalog.offered(models, cpu), cpu.tier)]
         self.assertNotIn("gpt-oss-20b", cpu_selected)
         self.assertNotIn("qwen3.6-35b-a3b", cpu_selected)
+        speech = offers["parakeet-tdt-0.6b-v3"]
+        self.assertEqual(speech.model.engine, "onnx")
+        self.assertTrue(speech.runnable)
+        self.assertIn("cannot load", speech.reason or "")
+        self.assertNotIn("parakeet-tdt-0.6b-v3", selected)
+        self.assertNotIn("parakeet-tdt-0.6b-v3", cpu_selected)
 
     def test_recommended_never_includes_unrunnable(self):
         prof = profile(ram_gb=4)

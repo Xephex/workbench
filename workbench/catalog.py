@@ -100,6 +100,9 @@ def _fmt(n: float) -> str:
 
 
 def _offer(m: Model, p: hw.Profile) -> Offer:
+    if m.engine != "llama.cpp":
+        # The file can be downloaded. This beta's server only loads llama.cpp.
+        return Offer(m, True, "files only; this beta cannot load it")
     ram = p.ram_bytes / GB
     budget = p.gpu_budget_bytes / GB
     if m.vram_gb == 0:

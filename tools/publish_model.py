@@ -43,6 +43,7 @@ TRIES = 3           # per push
 DOWNLOAD_TRIES = 8
 RETRY_WAIT = 10     # seconds, multiplied by the attempt number
 LICENSE_FILE = ROOT / "LICENSE"
+LICENSES = {"Apache-2.0": LICENSE_FILE, "CC-BY-4.0": TOOLS / "licenses" / "CC-BY-4.0.txt"}
 AUTHOR = ("Xephex", "Xephex@users.noreply.github.com")
 TRAILER = "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 HELPER = '!f() { echo username=Xephex; echo "password=$WB_PUSH_TOKEN"; }; f'
@@ -78,6 +79,7 @@ class Spec:
     vram_gb: float
     recommended_for: tuple[str, ...]
     license: str
+    attribution: str
     source: str
     files: tuple[SpecFile, ...]
     engine: str = "llama.cpp"
@@ -131,8 +133,12 @@ def load_spec(path: pathlib.Path) -> list[Spec]:
         seen.add(mid)
         if not SOURCE_RE.match(str(raw.get("source", ""))):
             raise PublishError(f"{mid}: source must be owner/repo@<40-hex revision>, got {raw.get('source')!r}")
-        if raw.get("license") != "Apache-2.0":
-            raise PublishError(f"{mid}: only Apache-2.0 models can be published (the LICENSE text shipped is Apache-2.0)")
+        license = raw.get("license")
+        if license not in LICENSES:
+            raise PublishError(f"{mid}: license must be one of {', '.join(LICENSES)} (got {license!r})")
+        attribution = str(raw.get("attribution", "")).strip()
+        if license == "CC-BY-4.0" and not attribution:
+            raise PublishError(f"{mid}: CC-BY-4.0 needs an attribution line naming the creator")
         files, names = [], set()
         for f in raw.get("files", []):
             name = _safe_name(f.get("name"), f"{mid}: file")
@@ -144,7 +150,7 @@ def load_spec(path: pathlib.Path) -> list[Spec]:
         if not files:
             raise PublishError(f"{mid}: no files")
         out.append(Spec(mid, tuple(raw["kinds"]), raw["ram_gb"], raw["vram_gb"], tuple(raw["recommended_for"]),
-                        raw["license"], raw["source"], tuple(files), raw.get("engine", "llama.cpp")))
+                        license, attribution, raw["source"], tuple(files), raw.get("engine", "llama.cpp")))
     return out
 
 
@@ -391,9 +397,13 @@ def publish_slice(bare: pathlib.Path, ctx: Context, folder: str, group: list[tup
 # catalog ----------------------------------------------------------------------------------------------
 
 def source_text(m: Spec) -> str:
+    if m.license == "Apache-2.0":
+        license_line = f"license: {m.license} (text in LICENSE; the source repository ships no license file)"
+    else:
+        license_line = f"license: {m.license} (text in LICENSE)\nattribution: {m.attribution}"
     lines = [f"model: {m.id}",
              f"source: https://huggingface.co/{m.repo} at revision {m.rev}",
-             f"license: {m.license} (text in LICENSE; the source repository ships no license file)",
+             license_line,
              f"changes: workbench (tools/publish_model.py) split each file into {CHUNK}-byte parts named "
              "<file>.partNNN; joining the parts in order gives back the original file.",
              "files:"]
@@ -404,7 +414,7 @@ def source_text(m: Spec) -> str:
 def small_files(m: Spec) -> dict[str, bytes]:
     """name (inside the model folder) -> content, for the files besides the parts."""
     out = {f"{f.name}.sha256": f"{f.sha256}  {f.name}\n".encode() for f in m.files}
-    out["LICENSE"] = LICENSE_FILE.read_bytes()
+    out["LICENSE"] = LICENSES[m.license].read_bytes()
     out["SOURCE"] = source_text(m).encode()
     return out
 

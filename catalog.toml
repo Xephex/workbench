@@ -299,3 +299,53 @@ sha256 = "b0de7188a5801565d87c895d4ee8b6a1da3f46de3f07f378b831097894f210d2"
 bytes = 4676825344
 repo = "Xephex/workbench-models"
 chunks = [{ blob = "8b86d0fc2910f675473d63aebcd8ac897b2eb7c5", bytes = 99614720 }, { blob = "4d6345a2f17532bad4bd9ba83da58c2370dd72f7", bytes = 99614720 }, { blob = "c5b4704efcefad32f032b45cdf47cb0a57b06ebd", bytes = 99614720 }, { blob = "5aefb3e89ea4fac2dbca4050c26ede53ab293fd7", bytes = 99614720 }, { blob = "381500d48d59609ae3db2ad60e833aaeef9e123e", bytes = 99614720 }, { blob = "8253f4a52289dd7050dcf117849fbd72fac5faae", bytes = 99614720 }, { blob = "0fb10cd57ae7dcea9a63aaaf5307a7d803e1088e", bytes = 99614720 }, { blob = "09f981dce43b607131d7905c07250a1949fcadc8", bytes = 99614720 }, { blob = "bf5d93f3c74cffc01b6d19a2e259e9a17ccffb5b", bytes = 99614720 }, { blob = "03a34c9134c53c7fc4176c591cfc55ca4ca7ea83", bytes = 99614720 }, { blob = "5331744dc4a1a8d29ebe4957bc2bbac2ff1fbcda", bytes = 99614720 }, { blob = "e8dee4811308e8bfe74597eb2b9f129f74500326", bytes = 99614720 }, { blob = "63d32fc80128f79e69db74ce1c77b3ba9a595c12", bytes = 99614720 }, { blob = "c690e6cb28f9303e47c7ad925ac564373668cc32", bytes = 99614720 }, { blob = "4f1edde6d0a8cdf1557f53c6260c22ea97012336", bytes = 99614720 }, { blob = "12e4e87b9b441641c1a567c0d1374ccf303b5e67", bytes = 99614720 }, { blob = "6258f4e0ad1425abb409b22ae8f07f589d44010a", bytes = 99614720 }, { blob = "cc8964cea6e704943824573424a569e681a6dc9c", bytes = 99614720 }, { blob = "183c12583da0b1f17821e00580f70aefcdd64327", bytes = 99614720 }, { blob = "ada901702fb039ed76a32370f46391635f024c0d", bytes = 99614720 }, { blob = "b73a95934342a7a0e950474d203af79f2b4f3065", bytes = 99614720 }, { blob = "af476af77379f3a95b1cd041043859c4819d7f4b", bytes = 99614720 }, { blob = "6c48f592e940db861b91ceaf5ecc7e175711f936", bytes = 99614720 }, { blob = "b557b31cf69be0c0561bbcc4f325098fb1a87161", bytes = 99614720 }, { blob = "4c1cf5d8d29ca969637aa372d39100bdceacdc93", bytes = 99614720 }, { blob = "2bb4efa6b56e8e1ddcc8c157c3cfc837345cf0b8", bytes = 99614720 }, { blob = "2bbebeff2cde18601953d97f171c7c4c34be6945", bytes = 99614720 }, { blob = "b2d9b67488f7fc657e09e2fdc9266e59dc3ee98e", bytes = 99614720 }, { blob = "1053b69e26a2d3c2497ffb994e0acdbc59919838", bytes = 99614720 }, { blob = "91610804818fce261082c9aba8f5dc9b555721e8", bytes = 99614720 }, { blob = "254c1baa18539b5a8957454040c61c44e43f64ff", bytes = 99614720 }, { blob = "7aff9cc42a2e571fbad1c8094cf5beead3a218d7", bytes = 99614720 }, { blob = "85b1a5c938f48de90d2eee8fa8bbb07bc5849edf", bytes = 99614720 }, { blob = "842c17e2f8411c785d8fb917d30f8d6ada206c27", bytes = 99614720 }, { blob = "de9c701aa96986237d5b9144f17a119a8ae30a15", bytes = 99614720 }, { blob = "6718daa3f4a8adab90b243aeb746eb3697d3bef9", bytes = 99614720 }, { blob = "83d5c876265e6a45f8fd467b71b192eee35cba38", bytes = 99614720 }, { blob = "ea40cbceca01be3d0877ba697ab33fdcbb62e3d7", bytes = 99614720 }, { blob = "9e931216e2c2269ab2292409cf8c35f3b1c70733", bytes = 99614720 }, { blob = "1ba72c1c0b69f8aa3a2022fbe9294c00475f4f6c", bytes = 99614720 }, { blob = "b46f8bbb3e2d47dc8831ff13d14d6c7d40f4914f", bytes = 99614720 }, { blob = "7b6ef2c613c56861ce0e9ac67312d2711bf3881f", bytes = 99614720 }, { blob = "79c69a8887d99e8b06800b1e72884e0e61cb7fd6", bytes = 99614720 }, { blob = "bb9423469050935f8f00385ec9eaf42dee80a20d", bytes = 99614720 }, { blob = "1bf4e4038130d9f664ec340c41c5dc18e16fbb0b", bytes = 99614720 }, { blob = "8b6d1f7c8a139783e14cb003492ef05db7cc828d", bytes = 99614720 }, { blob = "9d6916c0b2356403c76982038a91eb16b304034f", bytes = 94548224 }]
+
+[[model]]
+id = "parakeet-tdt-0.6b-v3"
+kinds = ["speech"]
+engine = "onnx"
+ram_gb = 3
+vram_gb = 1.5
+recommended_for = []
+license = "CC-BY-4.0"
+source = "istupakov/parakeet-tdt-0.6b-v3-onnx@8f23f0c03c8761650bdb5b40aaf3e40d2c15f1ce"
+
+[[model.files]]
+name = "encoder-model.int8.onnx"
+role = "main"
+sha256 = "6139d2fa7e1b086097b277c7149725edbab89cc7c7ae64b23c741be4055aff09"
+bytes = 652183999
+repo = "Xephex/workbench-models"
+chunks = [{ blob = "8b2516d07dbf878dd0b28e699369365780ae697a", bytes = 99614720 }, { blob = "1992fbe12c067126ec231b1c09a99c04d1c9ab6f", bytes = 99614720 }, { blob = "f789fed8812f6091d83feac90d8f567c53d7bcc0", bytes = 99614720 }, { blob = "772026be9474a25d09064c49b0ebb866cf874ba0", bytes = 99614720 }, { blob = "cf443891486f8ed2ebe6ddb12f33e4992cf0134b", bytes = 99614720 }, { blob = "064732f79148178e8ffc647082e24211e3219398", bytes = 99614720 }, { blob = "ced566ff71a0de325bcc1884a5532d468250fbc1", bytes = 54495679 }]
+
+[[model.files]]
+name = "decoder_joint-model.int8.onnx"
+role = "decoder"
+sha256 = "eea7483ee3d1a30375daedc8ed83e3960c91b098812127a0d99d1c8977667a70"
+bytes = 18202004
+repo = "Xephex/workbench-models"
+chunks = [{ blob = "de0ab9ccd6d2243c0d28ec662dfe4406891f023c", bytes = 18202004 }]
+
+[[model.files]]
+name = "nemo128.onnx"
+role = "preprocessor"
+sha256 = "a9fde1486ebfcc08f328d75ad4610c67835fea58c73ba57e3209a6f6cf019e9f"
+bytes = 139764
+repo = "Xephex/workbench-models"
+chunks = [{ blob = "fb2a00ed39b9bd2b2a7a2b2251c5dfc3ecf1c0cd", bytes = 139764 }]
+
+[[model.files]]
+name = "vocab.txt"
+role = "vocab"
+sha256 = "d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d"
+bytes = 93939
+repo = "Xephex/workbench-models"
+chunks = [{ blob = "fc43e1c723e262df60b70e1919614417162d1fe2", bytes = 93939 }]
+
+[[model.files]]
+name = "config.json"
+role = "config"
+sha256 = "666903c76b9798caf2c210afd4f6cd60b08a8dbf9800ec8d7a3bc0d2148ac466"
+bytes = 97
+repo = "Xephex/workbench-models"
+chunks = [{ blob = "02a773005666393de591dfd55230b778da1653d8", bytes = 97 }]

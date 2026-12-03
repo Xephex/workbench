@@ -369,24 +369,43 @@ class PublishTest(unittest.TestCase):
         self.assertTrue(self.untouched())
 
     def test_spec_rejects_unsafe_names_and_unpinned_sources(self):
-        bad = [dict(self.model(), id="../x"), dict(self.model(), source="up/m1@main")]
+        bad = [dict(self.model(), id="../x"), dict(self.model(), source="up/m1@main"),
+               dict(self.model(), license="MIT"),
+               dict(self.model(), license="CC-BY-4.0")]
         for m in bad:
             self.models = [m]
             self.write_spec()
             with self.assertRaises(publish_model.PublishError):
                 publish_model.load_spec(self.spec)
 
+    def test_cc_by_spec_requires_and_keeps_attribution(self):
+        self.models = [dict(self.model(), license="CC-BY-4.0",
+                            attribution="NVIDIA Corporation, Parakeet TDT 0.6B v3")]
+        self.write_spec()
+        (m,) = publish_model.load_spec(self.spec)
+        self.assertEqual(m.license, "CC-BY-4.0")
+        self.assertIn("NVIDIA Corporation", m.attribution)
+        self.assertIn("attribution: NVIDIA Corporation", publish_model.source_text(m))
+        self.assertEqual(publish_model.small_files(m)["LICENSE"],
+                         (ROOT / "tools" / "licenses" / "CC-BY-4.0.txt").read_bytes())
+
     def test_real_spec(self):
         models = publish_model.load_spec(ROOT / "tools" / "publish.toml")
         self.assertEqual([m.id for m in models], ["qwen3.5-0.8b", "qwen3.5-2b", "qwen3-embed-4b", "qwen3-embed-8b",
-                                                  "qwen3-rerank-0.6b", "qwen3-rerank-4b", "qwen3-rerank-8b"])
-        self.assertEqual(sum(len(m.files) for m in models), 9)
-        self.assertEqual(sum(f.bytes for m in models for f in m.files), 17_672_772_128)
+                                                  "qwen3-rerank-0.6b", "qwen3-rerank-4b", "qwen3-rerank-8b",
+                                                  "parakeet-tdt-0.6b-v3"])
+        self.assertEqual(sum(len(m.files) for m in models), 14)
+        self.assertEqual(sum(f.bytes for m in models for f in m.files), 18_343_391_931)
         by_id = {m.id: m for m in models}
         self.assertEqual(by_id["qwen3-rerank-0.6b"].source,
                          "ggml-org/Qwen3-Reranker-0.6B-Q8_0-GGUF@a02f48bb4f057028298c21fa033da2b30d7742d5")
         self.assertEqual(by_id["qwen3-rerank-0.6b"].recommended_for, ("cpu", "gpu-8"))
         self.assertEqual([f.role for f in by_id["qwen3.5-2b"].files], ["main", "mmproj"])
+        speech = by_id["parakeet-tdt-0.6b-v3"]
+        self.assertEqual(speech.license, "CC-BY-4.0")
+        self.assertEqual(speech.engine, "onnx")
+        self.assertIn("NVIDIA Corporation", speech.attribution)
+        self.assertEqual(speech.files[0].name, "encoder-model.int8.onnx")
 
 
 if __name__ == "__main__":

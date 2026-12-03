@@ -219,7 +219,7 @@ def create_app(config, profile=None, models=None, engine=None, tracing=None):
     async def list_models():
         return {'object': 'list', 'data': [{'id': o.model.id, 'object': 'model', 'owned_by': 'workbench',
             'created': 0, 'capabilities': list(o.model.kinds)} for o in catalog.offered(models, profile)
-            if o.runnable and fetch.is_installed(o.model, config.models)]}
+            if o.runnable and o.model.engine == 'llama.cpp' and fetch.is_installed(o.model, config.models)]}
     @app.get('/wb/models')
     async def model_state():
         return {'models': [{'id': o.model.id, 'kinds': list(o.model.kinds), 'recommended': o.runnable and o.reason is None,

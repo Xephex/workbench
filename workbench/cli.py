@@ -115,7 +115,7 @@ def cmd_models(a, p, models) -> int:
     rec = catalog.recommended(list(offers.values()), p.tier)
     if a.yes:
         return _download(rec, p)
-    say("Models this machine can run (* fits this machine; a note means it runs, but slowly):")
+    say("Models this machine can run (* is the default download; a note explains a limit):")
     for o in offers.values():
         if o.runnable:
             star = "*" if o.model in rec else " "

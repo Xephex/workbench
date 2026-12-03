@@ -393,9 +393,10 @@ class PublishTest(unittest.TestCase):
         models = publish_model.load_spec(ROOT / "tools" / "publish.toml")
         self.assertEqual([m.id for m in models], ["qwen3.5-0.8b", "qwen3.5-2b", "qwen3-embed-4b", "qwen3-embed-8b",
                                                   "qwen3-rerank-0.6b", "qwen3-rerank-4b", "qwen3-rerank-8b",
-                                                  "parakeet-tdt-0.6b-v3"])
-        self.assertEqual(sum(len(m.files) for m in models), 14)
-        self.assertEqual(sum(f.bytes for m in models for f in m.files), 18_343_391_931)
+                                                  "parakeet-tdt-0.6b-v3", "nemotron-3.5-asr-streaming",
+                                                  "nemotron-3.5-transcribe"])
+        self.assertEqual(sum(len(m.files) for m in models), 17)
+        self.assertEqual(sum(f.bytes for m in models for f in m.files), 41_108_698_331)
         by_id = {m.id: m for m in models}
         self.assertEqual(by_id["qwen3-rerank-0.6b"].source,
                          "ggml-org/Qwen3-Reranker-0.6B-Q8_0-GGUF@a02f48bb4f057028298c21fa033da2b30d7742d5")
@@ -406,6 +407,13 @@ class PublishTest(unittest.TestCase):
         self.assertEqual(speech.engine, "onnx")
         self.assertIn("NVIDIA Corporation", speech.attribution)
         self.assertEqual(speech.files[0].name, "encoder-model.int8.onnx")
+        streaming = by_id["nemotron-3.5-asr-streaming"]
+        self.assertEqual(streaming.license, "OpenMDW-1.1")
+        self.assertEqual(streaming.engine, "nemo-speech")
+        self.assertEqual(streaming.files[0].bytes, 742_090_464)
+        transcribe = by_id["nemotron-3.5-transcribe"]
+        self.assertEqual([f.role for f in transcribe.files], ["main", "encoder"])
+        self.assertEqual(transcribe.files[0].bytes, 20_352_805_856)
 
 
 if __name__ == "__main__":

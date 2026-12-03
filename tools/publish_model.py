@@ -43,7 +43,14 @@ TRIES = 3           # per push
 DOWNLOAD_TRIES = 8
 RETRY_WAIT = 10     # seconds, multiplied by the attempt number
 LICENSE_FILE = ROOT / "LICENSE"
-LICENSES = {"Apache-2.0": LICENSE_FILE, "CC-BY-4.0": TOOLS / "licenses" / "CC-BY-4.0.txt"}
+LICENSES = {
+    "Apache-2.0": LICENSE_FILE,
+    "CC-BY-4.0": TOOLS / "licenses" / "CC-BY-4.0.txt",
+    "OpenMDW-1.1": TOOLS / "licenses" / "OpenMDW-1.1.txt",
+}
+# A file this large is published alone: one download, one slice of parts, then both are deleted.
+# The root disk on this machine cannot hold two copies of a 20 GB model.
+LARGE_FILE = 4 * 1024 ** 3
 AUTHOR = ("Xephex", "Xephex@users.noreply.github.com")
 TRAILER = "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 HELPER = '!f() { echo username=Xephex; echo "password=$WB_PUSH_TOKEN"; }; f'
@@ -203,6 +210,33 @@ def split(path: pathlib.Path, out_dir: pathlib.Path, have: dict[str, str] | None
 
 def slices(paths: list, max_files: int = MAX_FILES) -> list[list]:
     return [paths[i:i + max_files] for i in range(0, len(paths), max_files)]
+
+
+def plan_parts(path: pathlib.Path, out_dir: pathlib.Path) -> list[Part]:
+    """Name and blob id of every chunk. Does not write the parts."""
+    if path.stat().st_size == 0:
+        raise PublishError(f"{path.name} is empty")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    parts = []
+    with path.open("rb") as f:
+        i = 0
+        while data := f.read(CHUNK):
+            name = f"{path.name}.part{i:03d}"
+            parts.append(Part(name, out_dir / name, len(data), blob_of_bytes(data)))
+            i += 1
+    return parts
+
+
+def write_part(src: pathlib.Path, part: Part, index: int) -> None:
+    """Write one planned part by reading it again from src."""
+    with src.open("rb") as f:
+        f.seek(index * CHUNK)
+        data = f.read(part.bytes)
+    if len(data) != part.bytes or blob_of_bytes(data) != part.blob:
+        raise PublishError(f"{part.name} changed while it was being published")
+    tmp = part.path.with_name(part.name + ".tmp")
+    tmp.write_bytes(data)
+    tmp.replace(part.path)
 
 
 # download --------------------------------------------------------------------------------------------
@@ -474,6 +508,84 @@ def fetch_back(m: Spec, ctx: Context, e: dict) -> None:
     _rmdir_if_empty(folder)
 
 
+def _drop_objects(bare: pathlib.Path) -> pathlib.Path:
+    """Delete the local clone. The next ensure_clone fetches commits and trees only."""
+    fetch._reset_bare(bare)
+    return bare
+
+
+def publish_large(m: Spec, ctx: Context, bare: pathlib.Path, remote: dict[str, str]) -> None:
+    """Publish one source file at a time so a 20 GB model never needs a second full copy."""
+    say(f"  publishing {m.id} one file at a time")
+    downloads = ctx.work / "downloads" / m.id
+    parts_dir = ctx.work / "parts" / m.id
+    parts: dict[str, list[Part]] = {}
+    for f in m.files:
+        path = download(m, f, downloads)
+        if "rerank" in m.kinds and f.role == "main":
+            check_reranker(path)
+        planned = plan_parts(path, parts_dir)
+        parts[f.name] = planned
+        pending = [(i, p) for i, p in enumerate(planned) if remote.get(f"{m.id}/{p.name}") != p.blob]
+        groups = slices(pending, MAX_FILES)
+        for k, group in enumerate(groups, 1):
+            files = []
+            for i, p in group:
+                write_part(path, p, i)
+                files.append((f"{m.id}/{p.name}", p.path, p.blob))
+            names = [p.name for _, p in group]
+            publish_slice(bare, ctx, m.id, files,
+                          f"{m.id}: add {len(files)} files, {names[0]} .. {names[-1]} (slice {k} of {len(groups)})")
+            for _, p in group:
+                p.path.unlink(missing_ok=True)
+            _drop_objects(bare)
+            bare = ensure_clone(ctx)
+            remote = ls_tree(bare, refresh(bare), m.id)
+        path.unlink(missing_ok=True)
+        (downloads / f"{f.name}.ok").unlink(missing_ok=True)
+        say(f"  finished {f.name}: {len(planned)} chunks; source removed")
+
+    have = {path.removeprefix(f"{m.id}/"): blob for path, blob in remote.items()}
+    small: list[tuple[str, pathlib.Path, str]] = []
+    for name, data in small_files(m).items():
+        local = parts_dir / name
+        blob = blob_of_bytes(data)
+        if have.get(name) != blob:
+            local.write_bytes(data)
+        small.append((f"{m.id}/{name}", local, blob))
+    todo = [item for item in small if remote.get(item[0]) != item[2]]
+    for k, group in enumerate(slices(todo, MAX_FILES), 1):
+        names = [path.rsplit("/", 1)[1] for path, _, _ in group]
+        publish_slice(bare, ctx, m.id, group,
+                      f"{m.id}: add {len(group)} files, {names[0]} .. {names[-1]} (slice {k} of {len(slices(todo, MAX_FILES))})")
+        for _, local, _ in group:
+            local.unlink(missing_ok=True)
+        _drop_objects(bare)
+        bare = ensure_clone(ctx)
+        remote = ls_tree(bare, refresh(bare), m.id)
+
+    missing = []
+    for f in m.files:
+        for p in parts[f.name]:
+            if remote.get(f"{m.id}/{p.name}") != p.blob:
+                missing.append(f"{m.id}/{p.name}")
+    for path, _, blob in small:
+        if remote.get(path) != blob:
+            missing.append(path)
+    if missing:
+        raise PublishError(f"{m.id}: main is missing {', '.join(missing[:5])}")
+    head = refresh(bare)
+    say(f"pushed {m.id}: main at {head}")
+    _rmdir_if_empty(parts_dir)
+    _drop_objects(bare)
+    e = entry(m, ctx.repo, {n: [{"blob": p.blob, "bytes": p.bytes} for p in ps] for n, ps in parts.items()})
+    if ctx.fetch_back:
+        fetch_back(m, ctx, e)
+    write_catalog(ctx, e)
+    _rmdir_if_empty(downloads)
+    say(f"published {m.id}: " + ", ".join(f"{n} {len(ps)} chunks" for n, ps in parts.items()))
+
+
 def publish_one(m: Spec, ctx: Context) -> None:
     say(f"model {m.id}")
     bare = ensure_clone(ctx)
@@ -482,6 +594,10 @@ def publish_one(m: Spec, ctx: Context) -> None:
     if done:
         write_catalog(ctx, done)
         say(f"already published {m.id}")
+        return
+
+    if any(f.bytes >= LARGE_FILE for f in m.files):
+        publish_large(m, ctx, bare, remote)
         return
 
     downloads = ctx.work / "downloads" / m.id

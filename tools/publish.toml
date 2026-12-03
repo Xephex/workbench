@@ -163,3 +163,46 @@ name = "config.json"
 role = "config"
 sha256 = "666903c76b9798caf2c210afd4f6cd60b08a8dbf9800ec8d7a3bc0d2148ac466"
 bytes = 97
+
+# NeMo-Speech.cpp Q8 GGUF. OpenMDW-1.1. The .nemo and safetensors files are not published.
+[[model]]
+id = "nemotron-3.5-asr-streaming"
+kinds = ["speech"]
+engine = "nemo-speech"
+ram_gb = 3
+vram_gb = 2
+recommended_for = []
+license = "OpenMDW-1.1"
+attribution = "NVIDIA Corporation & Affiliates, Nemotron 3.5 ASR Streaming 0.6B (https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b)"
+source = "nvidia/nemotron-3.5-asr-streaming-0.6b@ea30d66debe3740a08b573244286791d423d6b3e"
+
+[[model.files]]
+name = "nemotron-3.5-asr-streaming-0.6b.q8_0.gguf"
+role = "main"
+sha256 = "3fc991d3badad7277c11030a7519832cddaf2057aafed6d4b25147e953a070b1"
+bytes = 742090464
+
+# IQ4_NL decoder plus the required F16 encoder. NVFP4 needs 32 GB of video memory,
+# and the DFlash2 draft is optional, so neither is published. OpenMDW-1.1.
+[[model]]
+id = "nemotron-3.5-transcribe"
+kinds = ["speech"]
+engine = "nemo-speech"
+ram_gb = 28
+vram_gb = 24
+recommended_for = []
+license = "OpenMDW-1.1"
+attribution = "NVIDIA Corporation & Affiliates, NVIDIA-Nemotron-3.5-Transcribe-30B-A4B (https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B)"
+source = "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-GGUF@cbd72f20b96fab06e8106dba70408210fd789794"
+
+[[model.files]]
+name = "NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-IQ4_NL.gguf"
+role = "main"
+sha256 = "001bea92194596abe971528cf903efe2970f766ac809e4b46381d8567e2dfa30"
+bytes = 20352805856
+
+[[model.files]]
+name = "NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-Encoder-F16.gguf"
+role = "encoder"
+sha256 = "98b97e3b591a268229762fed39b7cbb26a322aa89a15f0bbee49d340bbdf6fe1"
+bytes = 1670410080

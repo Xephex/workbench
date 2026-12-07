@@ -183,6 +183,20 @@ class PublishTest(unittest.TestCase):
         self.assertEqual(self.source.ranges, ["bytes=1234-"])
         self.assertFalse((dest / "m.gguf.download").exists())
 
+    def test_download_uses_nested_hf_path(self):
+        nested = b"nested-weights"
+        self.models = [self.model(files=[("shard.gguf", "main", nested)])]
+        self.models[0]["files"][0]["path"] = "UD-Q4_K_M/shard.gguf"
+        del self.source.files[f"/up/m1/resolve/{REV}/shard.gguf"]
+        self.source.files[f"/up/m1/resolve/{REV}/UD-Q4_K_M/shard.gguf"] = nested
+        self.write_spec()
+        (m,) = publish_model.load_spec(self.spec)
+        self.assertEqual(m.files[0].remote_path, "UD-Q4_K_M/shard.gguf")
+        with contextlib.redirect_stdout(io.StringIO()):
+            path = publish_model.download(m, m.files[0], self.work / "downloads" / "m1")
+        self.assertEqual(path.name, "shard.gguf")
+        self.assertEqual(path.read_bytes(), nested)
+
     def test_publish_new_model_then_fetch_back(self):
         code, out = self.run_tool()
         self.assertEqual(code, 0, out)
@@ -391,12 +405,19 @@ class PublishTest(unittest.TestCase):
 
     def test_real_spec(self):
         models = publish_model.load_spec(ROOT / "tools" / "publish.toml")
-        self.assertEqual([m.id for m in models], ["qwen3.5-0.8b", "qwen3.5-2b", "qwen3-embed-4b", "qwen3-embed-8b",
-                                                  "qwen3-rerank-0.6b", "qwen3-rerank-4b", "qwen3-rerank-8b",
-                                                  "parakeet-tdt-0.6b-v3", "nemotron-3.5-asr-streaming",
-                                                  "nemotron-3.5-transcribe"])
-        self.assertEqual(sum(len(m.files) for m in models), 17)
-        self.assertEqual(sum(f.bytes for m in models for f in m.files), 41_108_698_331)
+        self.assertEqual([m.id for m in models][:11], [
+            "qwen3.5-0.8b", "qwen3.5-2b", "qwen3-embed-4b", "qwen3-embed-8b",
+            "qwen3-rerank-0.6b", "qwen3-rerank-4b", "qwen3-rerank-8b",
+            "parakeet-tdt-0.6b-v3", "nemotron-3.5-asr-streaming",
+            "nemotron-3.5-transcribe", "qwen4-35b-a3b"])
+        self.assertEqual(len(models), 48)
+        self.assertEqual(sum(len(m.files) for m in models), 135)
+        self.assertEqual(sum(f.bytes for m in models for f in m.files), 646_798_292_452)
+        self.assertEqual(models[11].id, "lfm2-350m")
+        self.assertEqual(models[11].license, "LFM-1.0")
+        self.assertIn("Liquid AI", models[11].attribution)
+        self.assertEqual(models[-1].id, "kev-27b")
+        self.assertEqual(models[-1].engine, "decider")
         by_id = {m.id: m for m in models}
         self.assertEqual(by_id["qwen3-rerank-0.6b"].source,
                          "ggml-org/Qwen3-Reranker-0.6B-Q8_0-GGUF@a02f48bb4f057028298c21fa033da2b30d7742d5")
@@ -414,6 +435,12 @@ class PublishTest(unittest.TestCase):
         transcribe = by_id["nemotron-3.5-transcribe"]
         self.assertEqual([f.role for f in transcribe.files], ["main", "encoder"])
         self.assertEqual(transcribe.files[0].bytes, 20_352_805_856)
+        qwen4 = by_id["qwen4-35b-a3b"]
+        self.assertEqual([f.remote_path for f in qwen4.files], [
+            "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+            "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
+            "mmproj-F16.gguf"])
+        self.assertEqual([f.role for f in qwen4.files], ["main", "shard", "mmproj"])
 
 
 if __name__ == "__main__":

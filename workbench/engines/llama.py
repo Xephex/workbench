@@ -92,7 +92,7 @@ class LlamaEngine:
             raise ValueError(f'{entry.id} is not installed; run models --add {entry.id}')
         small = bool({'embeddings', 'rerank'} & set(entry.kinds))
         defaults = {'n_ctx': 16384, 'flash_attn_type': 1, 'type_k': 8, 'type_v': 8}
-        if entry.id in ('gpt-oss-20b', 'qwen3.6-35b-a3b'):
+        if entry.id in ('gpt-oss-20b', 'qwen3.6-35b-a3b') or entry.id.startswith('qwen4-35b-a3b'):
             defaults.update(n_ctx=32768, n_cpu_moe=99)
         if entry.id == 'qwen3.5-9b':
             defaults['n_ctx'] = 12288

@@ -25,7 +25,7 @@ The token is read from one line of standard input and only ever handed to the
 from __future__ import annotations
 
 import argparse, dataclasses, hashlib, http.client, math, os, pathlib, re, subprocess, sys, time, tomllib
-import urllib.error, urllib.request
+import urllib.error, urllib.parse, urllib.request
 
 TOOLS = pathlib.Path(__file__).resolve().parent
 ROOT = TOOLS.parent
@@ -47,6 +47,7 @@ LICENSES = {
     "Apache-2.0": LICENSE_FILE,
     "CC-BY-4.0": TOOLS / "licenses" / "CC-BY-4.0.txt",
     "OpenMDW-1.1": TOOLS / "licenses" / "OpenMDW-1.1.txt",
+    "LFM-1.0": TOOLS / "licenses" / "LFM-1.0.txt",
 }
 # A file this large is published alone: one download, one slice of parts, then both are deleted.
 # The root disk on this machine cannot hold two copies of a 20 GB model.
@@ -58,6 +59,7 @@ USER_AGENT = "workbench-publish/0.1"
 
 ID_RE = re.compile(r"[a-z0-9][a-z0-9._-]*\Z")
 NAME_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*\Z")
+HF_PATH_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._/-]*\Z")
 SOURCE_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9][A-Za-z0-9._-]*@[0-9a-f]{40}\Z")
 SHA_RE = re.compile(r"[0-9a-f]{64}\Z")
 
@@ -76,6 +78,12 @@ class SpecFile:
     role: str
     sha256: str
     bytes: int
+    hf_path: str = ""
+
+    @property
+    def remote_path(self) -> str:
+        """Path inside the Hugging Face repo. Defaults to the published file name."""
+        return self.hf_path or self.name
 
 
 @dataclasses.dataclass(frozen=True)
@@ -130,6 +138,12 @@ def _safe_name(name, what: str) -> str:
     return name
 
 
+def _safe_hf_path(path, what: str) -> str:
+    if not isinstance(path, str) or not HF_PATH_RE.match(path) or ".." in path.split("/"):
+        raise PublishError(f"{what} {path!r} is not a path inside the source repository")
+    return path
+
+
 def load_spec(path: pathlib.Path) -> list[Spec]:
     data = tomllib.loads(path.read_text(encoding="utf-8"))
     out, seen = [], set()
@@ -144,8 +158,8 @@ def load_spec(path: pathlib.Path) -> list[Spec]:
         if license not in LICENSES:
             raise PublishError(f"{mid}: license must be one of {', '.join(LICENSES)} (got {license!r})")
         attribution = str(raw.get("attribution", "")).strip()
-        if license == "CC-BY-4.0" and not attribution:
-            raise PublishError(f"{mid}: CC-BY-4.0 needs an attribution line naming the creator")
+        if license in ("CC-BY-4.0", "LFM-1.0") and not attribution:
+            raise PublishError(f"{mid}: {license} needs an attribution line naming the creator")
         files, names = [], set()
         for f in raw.get("files", []):
             name = _safe_name(f.get("name"), f"{mid}: file")
@@ -153,7 +167,10 @@ def load_spec(path: pathlib.Path) -> list[Spec]:
                     or not isinstance(f.get("bytes"), int) or f["bytes"] <= 0:
                 raise PublishError(f"{mid}: file {name} needs a unique name, a sha256 and a byte count")
             names.add(name)
-            files.append(SpecFile(name, str(f.get("role", "main")), f["sha256"], f["bytes"]))
+            hf_path = f.get("path", "")
+            if hf_path:
+                hf_path = _safe_hf_path(hf_path, f"{mid}: file {name} path")
+            files.append(SpecFile(name, str(f.get("role", "main")), f["sha256"], f["bytes"], hf_path))
         if not files:
             raise PublishError(f"{mid}: no files")
         out.append(Spec(mid, tuple(raw["kinds"]), raw["ram_gb"], raw["vram_gb"], tuple(raw["recommended_for"]),
@@ -268,7 +285,8 @@ def download(m: Spec, f: SpecFile, dest: pathlib.Path) -> pathlib.Path:
     target, ok, part = dest / f.name, dest / f"{f.name}.ok", dest / f"{f.name}.download"
     if target.exists() and ok.exists() and target.stat().st_size == f.bytes and ok.read_text().strip() == f.sha256:
         return target
-    url = f"{HF_BASE}/{m.repo}/resolve/{m.rev}/{f.name}"
+    rel = "/".join(urllib.parse.quote(part) for part in f.remote_path.split("/"))
+    url = f"{HF_BASE}/{m.repo}/resolve/{m.rev}/{rel}"
     say(f"  downloading {m.repo}@{m.rev[:12]} {f.name} ({f.bytes / 1e9:.2f} GB)")
     for attempt in range(DOWNLOAD_TRIES):
         have = part.stat().st_size if part.exists() else 0

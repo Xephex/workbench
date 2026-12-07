@@ -206,3 +206,1117 @@ name = "NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-Encoder-F16.gguf"
 role = "encoder"
 sha256 = "98b97e3b591a268229762fed39b7cbb26a322aa89a15f0bbee49d340bbdf6fe1"
 bytes = 1670410080
+
+# Qwen4-35B-A3B is the only open Qwen4 under 40B (Apache-2.0, 2026-12-04).
+# Same quant as Qwen3.6-35B-A3B: Unsloth UD-Q4_K_M plus the F16 vision projector.
+# The weights are two GGUF shards; llama.cpp loads the first and finds the second beside it.
+# Sizes and sha256 are the Hugging Face LFS oids at the pinned revision.
+[[model]]
+id = "qwen4-35b-a3b"
+kinds = ["chat", "coding", "vision", "tools"]
+ram_gb = 40
+vram_gb = 24
+recommended_for = []
+license = "Apache-2.0"
+source = "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c"
+
+[[model.files]]
+name = "Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf"
+path = "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf"
+role = "main"
+sha256 = "e726deb276e49404c7f4c9f9b095755f658504fc7a2debd81c23f50be45f7d76"
+bytes = 23664328800
+
+[[model.files]]
+name = "Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf"
+path = "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf"
+role = "shard"
+sha256 = "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+bytes = 11520258240
+
+[[model.files]]
+name = "mmproj-F16.gguf"
+role = "mmproj"
+sha256 = "3805de49141d2695d7d399ec67766b9f9d9b5f7b00050c1f3e78b3793be77ac6"
+bytes = 899283200
+
+# LFM chat and vision models under 40B. Official LiquidAI GGUF, Q4_K_M (Q4_0 where that is the only 4-bit file) plus the F16 projector.
+# Specialty finetunes (extract, math, tool, RAG, PII, translation, audio, decision, draft) are not in this batch.
+
+[[model]]
+id = "lfm2-350m"
+kinds = ["chat"]
+ram_gb = 2
+vram_gb = 1
+recommended_for = ["cpu"]
+license = "LFM-1.0"
+attribution = "Liquid AI, Inc. (LiquidAI/LFM2-350M-GGUF)"
+source = "LiquidAI/LFM2-350M-GGUF@8fdc9d526b7ed346b19257551b05816c7912ecc2"
+
+[[model.files]]
+name = "LFM2-350M-Q4_K_M.gguf"
+role = "main"
+sha256 = "a4d000c7064bd3b2e42c6845836286a899a4e79cf1791da1a6797b58d575957d"
+bytes = 229309376
+
+[[model]]
+id = "lfm2-700m"
+kinds = ["chat"]
+ram_gb = 2
+vram_gb = 1
+recommended_for = ["cpu"]
+license = "LFM-1.0"
+attribution = "Liquid AI, Inc. (LiquidAI/LFM2-700M-GGUF)"
+source = "LiquidAI/LFM2-700M-GGUF@fd39e80d7a5ac61494ffff577e61bbbfddbd0d02"
+
+[[model.files]]
+name = "LFM2-700M-Q4_K_M.gguf"
+role = "main"
+sha256 = "684e8406dc13321452b3f6aeca432776e2a6a7e1ad6c23f7887b8fe3efbe2efa"
+bytes = 468624320
+
+[[model]]
+id = "lfm2-1.2b"
+kinds = ["chat"]
+ram_gb = 3
+vram_gb = 1
+recommended_for = ["cpu"]
+license = "LFM-1.0"
+attribution = "Liquid AI, Inc. (LiquidAI/LFM2-1.2B-GGUF)"
+source = "LiquidAI/LFM2-1.2B-GGUF@5399e76c648f4eb8c053feb1ab747277dea5bf8b"
+
+[[model.files]]
+name = "LFM2-1.2B-Q4_K_M.gguf"
+role = "main"
+sha256 = "55175400e3f509a9616227afeffd58d87e80b9f628a5d3d54ada884d85221fed"
+bytes = 730893248
+
+[[model]]
+id = "lfm2-2.6b"
+kinds = ["chat"]
+ram_gb = 4
+vram_gb = 1
+recommended_for = ["cpu"]
+license = "LFM-1.0"
+attribution = "Liquid AI, Inc. (LiquidAI/LFM2-2.6B-GGUF)"
+source = "LiquidAI/LFM2-2.6B-GGUF@a759abdc5955d4ca97763e5cb7ff3940589ba898"
+
+[[model.files]]
+name = "LFM2-2.6B-Q4_K_M.gguf"
+role = "main"
+sha256 = "384bc877b6c37064982f96885bef69e4475919f5969218ed4e3b9399ae0340df"
+bytes = 1563668704
+
+[[model]]
+id = "lfm2-8b-a1b"
+kinds = ["chat"]
+ram_gb = 7
+vram_gb = 5
+recommended_for = []
+license = "LFM-1.0"
+attribution = "Liquid AI, Inc. (LiquidAI/LFM2-8B-A1B-GGUF)"
+source = "LiquidAI/LFM2-8B-A1B-GGUF@145e98524a2ed11d35a45e0080febcee063749b6"
+
+[[model.files]]
+name = "LFM2-8B-A1B-Q4_K_M.gguf"
+role = "main"
+sha256 = "d2185b22630fc68043dac7182f12e86e5ad14990229a90b6c9ad3f4421ddaf82"
+bytes = 5044779712
+
+[[model]]
+id = "lfm2-24b-a2b"
+kinds = ["chat"]
+ram_gb = 16
+vram_gb = 14
+recommended_for = []
+license = "LFM-1.0"
+attribution = "Liquid AI, Inc. (LiquidAI/LFM2-24B-A2B-GGUF)"
+source = "LiquidAI/LFM2-24B-A2B-GGUF@6247d03b87c27c05a258feb5acdfb4d5efbf0bd8"
+
+[[model.files]]
+name = "LFM2-24B-A2B-Q4_K_M.gguf"
+role = "main"
+sha256 = "eb4d2d4d4e61b795726c2f526c4434ca6bc725ad7a783691b58681f025cf58f2"
+bytes = 14415473952
+
+[[model]]
+id = "lfm2.5-230m"
+kinds = ["chat"]
+ram_gb = 2
+vram_gb = 1
+recommended_for = ["cpu"]
+license = "LFM-1.0"
+attribution = "Liquid AI, Inc. (LiquidAI/LFM2.5-230M-GGUF)"
+source = "LiquidAI/LFM2.5-230M-GGUF@03502067c64ce32ac4fe87b0cec0310a1a13d3e9"
+
+[[model.files]]
+name = "LFM2.5-230M-Q4_K_M.gguf"
+role = "main"
+sha256 = "7bbd90384d3deffe4c646ec9643b212802d32d4ce417c90a1ec9282100650062"
+bytes = 153406304
+
+[[model]]
+id = "lfm2.5-350m"
+kinds = ["chat"]
+ram_gb = 2
+vram_gb = 1
+recommended_for = ["cpu"]
+license = "LFM-1.0"
+attribution = "Liquid AI, Inc. (LiquidAI/LFM2.5-350M-GGUF)"
+source = "LiquidAI/LFM2.5-350M-GGUF@657e078c94084481950a2d555a941481f715536b"
+
+[[model.files]]
+name = "LFM2.5-350M-Q4_K_M.gguf"
+role = "main"
+sha256 = "7e6f72643caafc9a68256686638c4d7916f2cec76d1df478d4c3ddcd95a6aed4"
+bytes = 229312224
+
+[[model]]
+id = "lfm2.5-1.2b"
+kinds = ["chat"]
+ram_gb = 3
+vram_gb = 1
+recommended_for = ["cpu"]
+license = "LFM-1.0"
+attribution = "Liquid AI, Inc. (LiquidAI/LFM2.5-1.2B-Instruct-GGUF)"
+source = "LiquidAI/LFM2.5-1.2B-Instruct-GGUF@8ed288026e23958ad9dfa92d53ed773a8eee7125"
+
+[[model.files]]
+name = "LFM2.5-1.2B-Instruct-Q4_K_M.gguf"
+role = "main"
+sha256 = "b1b3de114215d9507409a662a501a631095a479a419584e8a2ded6304b19b4f5"
+bytes = 730895168
+
+[[model]]
+id = "lfm2.5-2.6b"
+kinds = ["chat"]
+ram_gb = 4
+vram_gb = 1
+recommended_for = ["cpu"]
+license = "LFM-1.0"
+attribution = "Liquid AI, Inc. (LiquidAI/LFM2.5-2.6B-GGUF)"
+source = "LiquidAI/LFM2.5-2.6B-GGUF@e7caca5d835a3901a8e0d63e94009429bafafdfc"
+
+[[model.files]]
+name = "LFM2.5-2.6B-Q4_K_M.gguf"
+role = "main"
+sha256 = "02a8b7e17487d326e46d68ce0ba24211e1b80a14c4cd0597fa73c1cd697f52ed"
+bytes = 1674455040
+
+[[model]]
+id = "lfm2.5-8b-a1b"
+kinds = ["chat"]
+ram_gb = 7
+vram_gb = 5
+recommended_for = []
+license = "LFM-1.0"
+attribution = "Liquid AI, Inc. (LiquidAI/LFM2.5-8B-A1B-GGUF)"
+source = "LiquidAI/LFM2.5-8B-A1B-GGUF@49c14831707011e64d70b2ebd8462ba08d608434"
+
+[[model.files]]
+name = "LFM2.5-8B-A1B-Q4_K_M.gguf"
+role = "main"
+sha256 = "4923ec14f06b968b74d663e5949867d2d9c3bf13a20b8be1a9f9af39989b2bb0"
+bytes = 5155564768
+
+[[model]]
+id = "lfm2.5-24b-a2b"
+kinds = ["chat"]
+ram_gb = 17
+vram_gb = 15
+recommended_for = []
+license = "LFM-1.0"
+attribution = "Liquid AI, Inc. (LiquidAI/LFM2.5-24B-A2B-GGUF)"
+source = "LiquidAI/LFM2.5-24B-A2B-GGUF@d790f111166905bfb36a81e12a403701ac23a1ca"
+
+[[model.files]]
+name = "LFM2.5-24B-A2B-Q4_K_M.gguf"
+role = "main"
+sha256 = "d3334405b96228eb9908cdebb5c6194908f2da64282bda852afc3a3910c64e7d"
+bytes = 14526258464
+
+[[model]]
+id = "lfm3-1.7b"
+kinds = ["chat"]
+ram_gb = 3
+vram_gb = 1
+recommended_for = ["cpu"]
+license = "LFM-1.0"
+attribution = "Liquid AI, Inc. (LiquidAI/LFM3-1.7B-GGUF)"
+source = "LiquidAI/LFM3-1.7B-GGUF@cd0c74c575b5c416f3011b5b4c298077f26ca8c2"
+
+[[model.files]]
+name = "LFM3-1.7B-Q4_K_M.gguf"
+role = "main"
+sha256 = "3793e1e6e2266919d6e015287221b41100175a98eddaba92e111aed3b05c93c4"
+bytes = 1099627808
+
+[[model]]
+id = "lfm2-vl-450m"
+kinds = ["chat", "vision"]
+ram_gb = 2
+vram_gb = 1
+recommended_for = ["cpu"]
+license = "LFM-1.0"
+attribution = "Liquid AI, Inc. (LiquidAI/LFM2-VL-450M-GGUF)"
+source = "LiquidAI/LFM2-VL-450M-GGUF@7cf9679aa137039135e342aa77014f7b5f2bef73"
+
+[[model.files]]
+name = "LFM2-VL-450M-Q4_0.gguf"
+role = "main"
+sha256 = "1fbf4797e8669cdeabd97fa1d31ab046907cb1fc78b1c3d4bda1ba879574e5d7"
+bytes = 219307424
+
+[[model.files]]
+name = "mmproj-LFM2-VL-450M-F16.gguf"
+role = "mmproj"
+sha256 = "416a085c5c7ba0f8d02bb8326c719a6f8f2210c2641c6bf64194a57c11c76e59"
+bytes = 193346656
+
+[[model]]
+id = "lfm2-vl-1.6b"
+kinds = ["chat", "vision"]
+ram_gb = 4
+vram_gb = 1
+recommended_for = ["cpu"]
+license = "LFM-1.0"
+attribution = "Liquid AI, Inc. (LiquidAI/LFM2-VL-1.6B-GGUF)"
+source = "LiquidAI/LFM2-VL-1.6B-GGUF@6121de267003bb4d4f325fe10abdc735aee06747"
+
+[[model.files]]
+name = "LFM2-VL-1.6B-Q4_0.gguf"
+role = "main"
+sha256 = "ce0d4b122d328d14390ef160785da3a51a527f96844f392a04cb2db96f134e5d"
+bytes = 695750048
+
+[[model.files]]
+name = "mmproj-LFM2-VL-1.6B-F16.gguf"
+role = "mmproj"
+sha256 = "b637bfa6060be2bc7503ec23ba48b407843d08c2ca83f52be206ea8563ccbae2"
+bytes = 830339008
+
+[[model]]
+id = "lfm2-vl-3b"
+kinds = ["chat", "vision"]
+ram_gb = 4
+vram_gb = 2
+recommended_for = ["cpu"]
+license = "LFM-1.0"
+attribution = "Liquid AI, Inc. (LiquidAI/LFM2-VL-3B-GGUF)"
+source = "LiquidAI/LFM2-VL-3B-GGUF@da5c839b488cbdf55739f30459527ec703d11212"
+
+[[model.files]]
+name = "LFM2-VL-3B-Q4_K_M.gguf"
+role = "main"
+sha256 = "07b435d85daec5dec0e2be6644f36201d1a0dff8904d83e41175ba2d3b6f3ffe"
+bytes = 1563668256
+
+[[model.files]]
+name = "mmproj-LFM2-VL-3B-F16.gguf"
+role = "mmproj"
+sha256 = "6b5bef76527cc75b17223ea0f1a7e1a33fc96e0120ecb46fad54ab30aba81c25"
+bytes = 860848224
+
+[[model]]
+id = "lfm2.5-vl-450m"
+kinds = ["chat", "vision"]
+ram_gb = 2
+vram_gb = 1
+recommended_for = ["cpu"]
+license = "LFM-1.0"
+attribution = "Liquid AI, Inc. (LiquidAI/LFM2.5-VL-450M-GGUF)"
+source = "LiquidAI/LFM2.5-VL-450M-GGUF@1abed04b6fe71314d8c446a1371c03d7c332266d"
+
+[[model.files]]
+name = "LFM2.5-VL-450M-Q4_K_M.gguf"
+role = "main"
+sha256 = "1093f1331319199bbcacdbd7ecc9aa6e5678db6b55073948d0f508be90c8ab68"
+bytes = 229313568
+
+[[model.files]]
+name = "mmproj-LFM2.5-VL-450m-F16.gguf"
+role = "mmproj"
+sha256 = "51b458cfdbc736982145a35f798ce37611af0aab639e58b33473ba0c7815fd99"
+bytes = 189126080
+
+[[model]]
+id = "lfm2.5-vl-1.6b"
+kinds = ["chat", "vision"]
+ram_gb = 4
+vram_gb = 1
+recommended_for = ["cpu"]
+license = "LFM-1.0"
+attribution = "Liquid AI, Inc. (LiquidAI/LFM2.5-VL-1.6B-GGUF)"
+source = "LiquidAI/LFM2.5-VL-1.6B-GGUF@36fc16bc95133424921bcc3da009e83b2f23ffb5"
+
+[[model.files]]
+name = "LFM2.5-VL-1.6B-Q4_K_M.gguf"
+role = "main"
+sha256 = "aefc3c97c9eb30d9c0dd6af4c38250f5f5106b57c8cf92de7914c7d0a9c94da2"
+bytes = 730896256
+
+[[model.files]]
+name = "mmproj-LFM2.5-VL-1.6b-F16.gguf"
+role = "mmproj"
+sha256 = "2cddba98b98390c011c606c416de2e63dcfdd3b21452bf71ad6aab59fa52d2ee"
+bytes = 853993856
+
+[[model]]
+id = "lfm2.5-vl-3b"
+kinds = ["chat", "vision"]
+ram_gb = 5
+vram_gb = 3
+recommended_for = ["cpu"]
+license = "LFM-1.0"
+attribution = "Liquid AI, Inc. (LiquidAI/LFM2.5-VL-3B-GGUF)"
+source = "LiquidAI/LFM2.5-VL-3B-GGUF@6f730e9a2c454e8af9adc29db58e638e01e5957f"
+
+[[model.files]]
+name = "LFM2.5-VL-3B-Q4_K_M.gguf"
+role = "main"
+sha256 = "2436cf4bbac9a16e5dfc7799a140e583c2bc15958f4b24a391f8a8b10ecb8884"
+bytes = 1674455072
+
+[[model.files]]
+name = "mmproj-LFM2.5-VL-3B-F16.gguf"
+role = "mmproj"
+sha256 = "74c4b2c095913be3cccce10aefe3b5d6f73aa7b4a15d49a8b68d97c229f8b922"
+bytes = 853993952
+
+[[model]]
+id = "lfm3-vl-2b"
+kinds = ["chat", "vision"]
+ram_gb = 3
+vram_gb = 1
+recommended_for = ["cpu"]
+license = "LFM-1.0"
+attribution = "Liquid AI, Inc. (LiquidAI/LFM3-VL-2B-GGUF)"
+source = "LiquidAI/LFM3-VL-2B-GGUF@1add221a5ea6c047fcf1eaaf2d247939d7cf8849"
+
+[[model.files]]
+name = "LFM3-VL-2B-Q4_K_M.gguf"
+role = "main"
+sha256 = "56dac2e192ff0d9ab8507f4f1aeb4aed0463449bbbefaac79497f041c95f21eb"
+bytes = 1099627808
+
+[[model.files]]
+name = "mmproj-LFM3-VL-2B-F16.gguf"
+role = "mmproj"
+sha256 = "1d8e6e58eefc093e09d6332f081516e1ddbd5b35cfca7f35463fb270db230b1e"
+bytes = 378996032
+
+# Smaller Unsloth quants of Qwen4-35B-A3B whose two shards sum to under 40 GB. UD-Q4_K_M is qwen4-35b-a3b.
+
+[[model]]
+id = "qwen4-35b-a3b-iq1-m"
+kinds = ["chat", "coding", "vision", "tools"]
+ram_gb = 26
+vram_gb = 24
+recommended_for = []
+license = "Apache-2.0"
+source = "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c"
+
+[[model.files]]
+name = "Qwen4-35B-A3B-UD-IQ1_M-00001-of-00002.gguf"
+path = "UD-IQ1_M/Qwen4-35B-A3B-UD-IQ1_M-00001-of-00002.gguf"
+role = "main"
+sha256 = "0e9808d380980e82a8bee74e3c5df7d009b0c2534d9649f277a6cb22d1e3a7bf"
+bytes = 10825818208
+
+[[model.files]]
+name = "Qwen4-35B-A3B-UD-IQ1_M-00002-of-00002.gguf"
+path = "UD-IQ1_M/Qwen4-35B-A3B-UD-IQ1_M-00002-of-00002.gguf"
+role = "shard"
+sha256 = "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+bytes = 11520258240
+
+[[model.files]]
+name = "mmproj-F16.gguf"
+role = "mmproj"
+sha256 = "3805de49141d2695d7d399ec67766b9f9d9b5f7b00050c1f3e78b3793be77ac6"
+bytes = 899283200
+
+[[model]]
+id = "qwen4-35b-a3b-iq1-s"
+kinds = ["chat", "coding", "vision", "tools"]
+ram_gb = 25
+vram_gb = 24
+recommended_for = []
+license = "Apache-2.0"
+source = "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c"
+
+[[model.files]]
+name = "Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf"
+path = "UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf"
+role = "main"
+sha256 = "83f6df72874c45d9340bb44a4de493a20484422035cb1c9b25cbf36d807a9a96"
+bytes = 9752076384
+
+[[model.files]]
+name = "Qwen4-35B-A3B-UD-IQ1_S-00002-of-00002.gguf"
+path = "UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00002-of-00002.gguf"
+role = "shard"
+sha256 = "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+bytes = 11520258240
+
+[[model.files]]
+name = "mmproj-F16.gguf"
+role = "mmproj"
+sha256 = "3805de49141d2695d7d399ec67766b9f9d9b5f7b00050c1f3e78b3793be77ac6"
+bytes = 899283200
+
+[[model]]
+id = "qwen4-35b-a3b-iq2-m"
+kinds = ["chat", "coding", "vision", "tools"]
+ram_gb = 31
+vram_gb = 24
+recommended_for = []
+license = "Apache-2.0"
+source = "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c"
+
+[[model.files]]
+name = "Qwen4-35B-A3B-UD-IQ2_M-00001-of-00002.gguf"
+path = "UD-IQ2_M/Qwen4-35B-A3B-UD-IQ2_M-00001-of-00002.gguf"
+role = "main"
+sha256 = "01099c649b59bf60a5560403b198c0b95267fa631393d108e8ad2580b130be38"
+bytes = 15092736096
+
+[[model.files]]
+name = "Qwen4-35B-A3B-UD-IQ2_M-00002-of-00002.gguf"
+path = "UD-IQ2_M/Qwen4-35B-A3B-UD-IQ2_M-00002-of-00002.gguf"
+role = "shard"
+sha256 = "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+bytes = 11520258240
+
+[[model.files]]
+name = "mmproj-F16.gguf"
+role = "mmproj"
+sha256 = "3805de49141d2695d7d399ec67766b9f9d9b5f7b00050c1f3e78b3793be77ac6"
+bytes = 899283200
+
+[[model]]
+id = "qwen4-35b-a3b-iq2-s"
+kinds = ["chat", "coding", "vision", "tools"]
+ram_gb = 30
+vram_gb = 24
+recommended_for = []
+license = "Apache-2.0"
+source = "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c"
+
+[[model.files]]
+name = "Qwen4-35B-A3B-UD-IQ2_S-00001-of-00002.gguf"
+path = "UD-IQ2_S/Qwen4-35B-A3B-UD-IQ2_S-00001-of-00002.gguf"
+role = "main"
+sha256 = "532ceb5d5b32f90d3a75abc52d574440c1eef7bc4b8c32449e26bd33865157fc"
+bytes = 14020075616
+
+[[model.files]]
+name = "Qwen4-35B-A3B-UD-IQ2_S-00002-of-00002.gguf"
+path = "UD-IQ2_S/Qwen4-35B-A3B-UD-IQ2_S-00002-of-00002.gguf"
+role = "shard"
+sha256 = "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+bytes = 11520258240
+
+[[model.files]]
+name = "mmproj-F16.gguf"
+role = "mmproj"
+sha256 = "3805de49141d2695d7d399ec67766b9f9d9b5f7b00050c1f3e78b3793be77ac6"
+bytes = 899283200
+
+[[model]]
+id = "qwen4-35b-a3b-iq2-xs"
+kinds = ["chat", "coding", "vision", "tools"]
+ram_gb = 28
+vram_gb = 24
+recommended_for = []
+license = "Apache-2.0"
+source = "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c"
+
+[[model.files]]
+name = "Qwen4-35B-A3B-UD-IQ2_XS-00001-of-00002.gguf"
+path = "UD-IQ2_XS/Qwen4-35B-A3B-UD-IQ2_XS-00001-of-00002.gguf"
+role = "main"
+sha256 = "cce1a248ac223b741c02c8acb73d50686ce45b9fd2f6ee803a97900217272569"
+bytes = 12954108000
+
+[[model.files]]
+name = "Qwen4-35B-A3B-UD-IQ2_XS-00002-of-00002.gguf"
+path = "UD-IQ2_XS/Qwen4-35B-A3B-UD-IQ2_XS-00002-of-00002.gguf"
+role = "shard"
+sha256 = "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+bytes = 11520258240
+
+[[model.files]]
+name = "mmproj-F16.gguf"
+role = "mmproj"
+sha256 = "3805de49141d2695d7d399ec67766b9f9d9b5f7b00050c1f3e78b3793be77ac6"
+bytes = 899283200
+
+[[model]]
+id = "qwen4-35b-a3b-iq2-xxs"
+kinds = ["chat", "coding", "vision", "tools"]
+ram_gb = 27
+vram_gb = 24
+recommended_for = []
+license = "Apache-2.0"
+source = "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c"
+
+[[model.files]]
+name = "Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf"
+path = "UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf"
+role = "main"
+sha256 = "514843cfeff9b3d621db01b91ede4607b8796b2a3ad84a22120914bbc1cfa295"
+bytes = 11876524128
+
+[[model.files]]
+name = "Qwen4-35B-A3B-UD-IQ2_XXS-00002-of-00002.gguf"
+path = "UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00002-of-00002.gguf"
+role = "shard"
+sha256 = "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+bytes = 11520258240
+
+[[model.files]]
+name = "mmproj-F16.gguf"
+role = "mmproj"
+sha256 = "3805de49141d2695d7d399ec67766b9f9d9b5f7b00050c1f3e78b3793be77ac6"
+bytes = 899283200
+
+[[model]]
+id = "qwen4-35b-a3b-iq3-s"
+kinds = ["chat", "coding", "vision", "tools"]
+ram_gb = 34
+vram_gb = 24
+recommended_for = []
+license = "Apache-2.0"
+source = "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c"
+
+[[model.files]]
+name = "Qwen4-35B-A3B-UD-IQ3_S-00001-of-00002.gguf"
+path = "UD-IQ3_S/Qwen4-35B-A3B-UD-IQ3_S-00001-of-00002.gguf"
+role = "main"
+sha256 = "63ad2e3c3a7c34cc35d68f94e57a9de3b809831f869510fc2a31663874f21f74"
+bytes = 18288935008
+
+[[model.files]]
+name = "Qwen4-35B-A3B-UD-IQ3_S-00002-of-00002.gguf"
+path = "UD-IQ3_S/Qwen4-35B-A3B-UD-IQ3_S-00002-of-00002.gguf"
+role = "shard"
+sha256 = "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+bytes = 11520258240
+
+[[model.files]]
+name = "mmproj-F16.gguf"
+role = "mmproj"
+sha256 = "3805de49141d2695d7d399ec67766b9f9d9b5f7b00050c1f3e78b3793be77ac6"
+bytes = 899283200
+
+[[model]]
+id = "qwen4-35b-a3b-iq3-xxs"
+kinds = ["chat", "coding", "vision", "tools"]
+ram_gb = 33
+vram_gb = 24
+recommended_for = []
+license = "Apache-2.0"
+source = "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c"
+
+[[model.files]]
+name = "Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf"
+path = "UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf"
+role = "main"
+sha256 = "5dd9d1b30830d9573649aa1d2d2e5a6533e2f6c8eba27bd6e042c6a2adb50ecb"
+bytes = 17214963808
+
+[[model.files]]
+name = "Qwen4-35B-A3B-UD-IQ3_XXS-00002-of-00002.gguf"
+path = "UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00002-of-00002.gguf"
+role = "shard"
+sha256 = "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+bytes = 11520258240
+
+[[model.files]]
+name = "mmproj-F16.gguf"
+role = "mmproj"
+sha256 = "3805de49141d2695d7d399ec67766b9f9d9b5f7b00050c1f3e78b3793be77ac6"
+bytes = 899283200
+
+[[model]]
+id = "qwen4-35b-a3b-iq4-nl"
+kinds = ["chat", "coding", "vision", "tools"]
+ram_gb = 37
+vram_gb = 24
+recommended_for = []
+license = "Apache-2.0"
+source = "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c"
+
+[[model.files]]
+name = "Qwen4-35B-A3B-UD-IQ4_NL-00001-of-00002.gguf"
+path = "UD-IQ4_NL/Qwen4-35B-A3B-UD-IQ4_NL-00001-of-00002.gguf"
+role = "main"
+sha256 = "0a424f33976fab7bd827b2234482eb53e1b330bda3fc8a9c2d0fdb0c8c67c71b"
+bytes = 21581766752
+
+[[model.files]]
+name = "Qwen4-35B-A3B-UD-IQ4_NL-00002-of-00002.gguf"
+path = "UD-IQ4_NL/Qwen4-35B-A3B-UD-IQ4_NL-00002-of-00002.gguf"
+role = "shard"
+sha256 = "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+bytes = 11520258240
+
+[[model.files]]
+name = "mmproj-F16.gguf"
+role = "mmproj"
+sha256 = "3805de49141d2695d7d399ec67766b9f9d9b5f7b00050c1f3e78b3793be77ac6"
+bytes = 899283200
+
+[[model]]
+id = "qwen4-35b-a3b-iq4-xs"
+kinds = ["chat", "coding", "vision", "tools"]
+ram_gb = 36
+vram_gb = 24
+recommended_for = []
+license = "Apache-2.0"
+source = "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c"
+
+[[model.files]]
+name = "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf"
+path = "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf"
+role = "main"
+sha256 = "513d029c8c267ee07c9d6742dd9958629bb73d4046604524ce3a6734b813120c"
+bytes = 20516282464
+
+[[model.files]]
+name = "Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf"
+path = "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf"
+role = "shard"
+sha256 = "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+bytes = 11520258240
+
+[[model.files]]
+name = "mmproj-F16.gguf"
+role = "mmproj"
+sha256 = "3805de49141d2695d7d399ec67766b9f9d9b5f7b00050c1f3e78b3793be77ac6"
+bytes = 899283200
+
+[[model]]
+id = "qwen4-35b-a3b-q2-k-xl"
+kinds = ["chat", "coding", "vision", "tools"]
+ram_gb = 32
+vram_gb = 24
+recommended_for = []
+license = "Apache-2.0"
+source = "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c"
+
+[[model.files]]
+name = "Qwen4-35B-A3B-UD-Q2_K_XL-00001-of-00002.gguf"
+path = "UD-Q2_K_XL/Qwen4-35B-A3B-UD-Q2_K_XL-00001-of-00002.gguf"
+role = "main"
+sha256 = "3f2281d1735242bfc7d44d28f151e54a3b3d963c2796b320a2621eca7ef0f75a"
+bytes = 16161538144
+
+[[model.files]]
+name = "Qwen4-35B-A3B-UD-Q2_K_XL-00002-of-00002.gguf"
+path = "UD-Q2_K_XL/Qwen4-35B-A3B-UD-Q2_K_XL-00002-of-00002.gguf"
+role = "shard"
+sha256 = "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+bytes = 11520258240
+
+[[model.files]]
+name = "mmproj-F16.gguf"
+role = "mmproj"
+sha256 = "3805de49141d2695d7d399ec67766b9f9d9b5f7b00050c1f3e78b3793be77ac6"
+bytes = 899283200
+
+[[model]]
+id = "qwen4-35b-a3b-q3-k-xl"
+kinds = ["chat", "coding", "vision", "tools"]
+ram_gb = 35
+vram_gb = 24
+recommended_for = []
+license = "Apache-2.0"
+source = "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c"
+
+[[model.files]]
+name = "Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf"
+path = "UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf"
+role = "main"
+sha256 = "3ecae346a732f093669d01389afa4f2c3a2cf5cc0642a4fc58e4cc2733050967"
+bytes = 19360743520
+
+[[model.files]]
+name = "Qwen4-35B-A3B-UD-Q3_K_XL-00002-of-00002.gguf"
+path = "UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00002-of-00002.gguf"
+role = "shard"
+sha256 = "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+bytes = 11520258240
+
+[[model.files]]
+name = "mmproj-F16.gguf"
+role = "mmproj"
+sha256 = "3805de49141d2695d7d399ec67766b9f9d9b5f7b00050c1f3e78b3793be77ac6"
+bytes = 899283200
+
+[[model]]
+id = "qwen4-35b-a3b-q4-k-s"
+kinds = ["chat", "coding", "vision", "tools"]
+ram_gb = 38
+vram_gb = 24
+recommended_for = []
+license = "Apache-2.0"
+source = "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c"
+
+[[model.files]]
+name = "Qwen4-35B-A3B-UD-Q4_K_S-00001-of-00002.gguf"
+path = "UD-Q4_K_S/Qwen4-35B-A3B-UD-Q4_K_S-00001-of-00002.gguf"
+role = "main"
+sha256 = "2c7ff82385a3c49321cc38c45f9f69b637d896237ee9d8111c3dbe7b6c5e79df"
+bytes = 22655508576
+
+[[model.files]]
+name = "Qwen4-35B-A3B-UD-Q4_K_S-00002-of-00002.gguf"
+path = "UD-Q4_K_S/Qwen4-35B-A3B-UD-Q4_K_S-00002-of-00002.gguf"
+role = "shard"
+sha256 = "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+bytes = 11520258240
+
+[[model.files]]
+name = "mmproj-F16.gguf"
+role = "mmproj"
+sha256 = "3805de49141d2695d7d399ec67766b9f9d9b5f7b00050c1f3e78b3793be77ac6"
+bytes = 899283200
+
+[[model]]
+id = "qwen4-35b-a3b-q4-k-xl"
+kinds = ["chat", "coding", "vision", "tools"]
+ram_gb = 40
+vram_gb = 24
+recommended_for = []
+license = "Apache-2.0"
+source = "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c"
+
+[[model.files]]
+name = "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf"
+path = "UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf"
+role = "main"
+sha256 = "c70ce391c1a6bb464837e52c5c5648292cb48b7ab38fb01b2238ed0676b97cb8"
+bytes = 24719106144
+
+[[model.files]]
+name = "Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf"
+path = "UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf"
+role = "shard"
+sha256 = "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+bytes = 11520258240
+
+[[model.files]]
+name = "mmproj-F16.gguf"
+role = "mmproj"
+sha256 = "3805de49141d2695d7d399ec67766b9f9d9b5f7b00050c1f3e78b3793be77ac6"
+bytes = 899283200
+
+# Decision models: latest Perplexity Decider, Laya system 1, and Kev.
+
+[[model]]
+id = "pplx-decider-v1.3"
+kinds = ["decision"]
+engine = "decider"
+ram_gb = 56
+vram_gb = 49
+recommended_for = []
+license = "Apache-2.0"
+source = "perplexity-ai/pplx-decider-v1.3@1e8da83870a39a7213293b152d895c69ca8182e1"
+
+[[model.files]]
+name = "model-00001-of-00011.safetensors"
+role = "main"
+sha256 = "683762f9ba120ed6980f6888d808c55812d1f3c54d79517aab7b0f5705ec7b20"
+bytes = 4842451656
+
+[[model.files]]
+name = "model-00002-of-00011.safetensors"
+role = "shard"
+sha256 = "b8a1694cc4ef7ae24e411adab0092e87a78abe547c97c47a8e19c57e345f1738"
+bytes = 4965227416
+
+[[model.files]]
+name = "model-00003-of-00011.safetensors"
+role = "shard"
+sha256 = "2ee7d8d814af369542d01b590f701c5f42e22ee756235a52125232f3d6e1a9b0"
+bytes = 4912818744
+
+[[model.files]]
+name = "model-00004-of-00011.safetensors"
+role = "shard"
+sha256 = "e853d09c8b2dedcb3f1a28d10f406df732d54d7603f55b1e6133e56deef8d3e5"
+bytes = 4986198024
+
+[[model.files]]
+name = "model-00005-of-00011.safetensors"
+role = "shard"
+sha256 = "87e712601578fccf91b0874c6972dd24ff1368e80d3075c0577eae956a07d637"
+bytes = 4912818800
+
+[[model.files]]
+name = "model-00006-of-00011.safetensors"
+role = "shard"
+sha256 = "a19864e0e8e77147ba8f0d0005dc70fca46f1521e24bcab2334a53492d2c4062"
+bytes = 4932702808
+
+[[model.files]]
+name = "model-00007-of-00011.safetensors"
+role = "shard"
+sha256 = "7a84ac88396740b1d02e88be50c4926bea99a3ec430dcac8b26738c8f1e4727a"
+bytes = 4966314000
+
+[[model.files]]
+name = "model-00008-of-00011.safetensors"
+role = "shard"
+sha256 = "413bd8c46e78ae179382511fdc0c0134a4db7d532f1981594b0fb6a55c0df36e"
+bytes = 4964161752
+
+[[model.files]]
+name = "model-00009-of-00011.safetensors"
+role = "shard"
+sha256 = "afb31b650ae67b9b271ee02a251e6ac5b775e811db0abe6084789d8920c83e6a"
+bytes = 4933789312
+
+[[model.files]]
+name = "model-00010-of-00011.safetensors"
+role = "shard"
+sha256 = "733da075428d6eb9ff0d6fc6e07caf482d70c1c86d77e4f37238fe4721be04f4"
+bytes = 4965227504
+
+[[model.files]]
+name = "model-00011-of-00011.safetensors"
+role = "shard"
+sha256 = "e68776c2fd0f3a503049fce03f4612850045a618819992af564967ed089878c3"
+bytes = 2789092720
+
+[[model.files]]
+name = "readout.safetensors"
+role = "shard"
+sha256 = "46928c7cd0084289f6237a833720683c9d8ff91965706e746cc34b3ef0f12039"
+bytes = 2611312
+
+[[model.files]]
+name = "NOTICE"
+role = "config"
+sha256 = "d45742d08596d004a5d4a93630726d6961f70e653398d4ad2128979ecf1929f2"
+bytes = 127
+
+[[model.files]]
+name = "chat_template.jinja"
+role = "config"
+sha256 = "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041"
+bytes = 8952
+
+[[model.files]]
+name = "config.json"
+role = "config"
+sha256 = "687f20bf493b8ee787dadaf338cf6df644dad44e32bcd2c3677a47c6c213d8b3"
+bytes = 3757
+
+[[model.files]]
+name = "decision_config.json"
+role = "config"
+sha256 = "4ee1c1e80044f6249c82e644b5334678670701b87f3972989c542ca86483e200"
+bytes = 4688
+
+[[model.files]]
+name = "joint_config.json"
+role = "config"
+sha256 = "f7836e2e3fdaebaee8705e2ca25f5bb75bb146043ad530c84a6779a4af90801b"
+bytes = 273
+
+[[model.files]]
+name = "model.safetensors.index.json"
+role = "config"
+sha256 = "0da01ffdc85b6f1bc596d3c38dd0d17663e18b6c81140269cbef28ea123f4b12"
+bytes = 103954
+
+[[model.files]]
+name = "processor_config.json"
+role = "config"
+sha256 = "b4b905eee2d1cf96dcbdac1c68b35113c8151958a4c1f76667242b01168572cd"
+bytes = 1219
+
+[[model.files]]
+name = "release-manifest.json"
+role = "config"
+sha256 = "a4392e2c7477a59771324c51d2df9256134b42cd5a4607353c2e67980adc4de2"
+bytes = 6233
+
+[[model.files]]
+name = "tokenizer.json"
+role = "config"
+sha256 = "a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f"
+bytes = 19989339
+
+[[model.files]]
+name = "tokenizer_config.json"
+role = "config"
+sha256 = "7488550a894dcf741616126e322ea31d66cf9457b59ec5825f4c7efdced421f8"
+bytes = 1164
+
+[[model]]
+id = "laya"
+kinds = ["decision"]
+engine = "decider"
+ram_gb = 2
+vram_gb = 1
+recommended_for = ["cpu"]
+license = "Apache-2.0"
+source = "convaiinnovations/laya@ed6524f5ce8961e6b8dbd25004fa9b8ac8e80ec5"
+
+[[model.files]]
+name = "model.safetensors"
+role = "main"
+sha256 = "891102d372688fc2a094dac56a384bc537b87c63f21f9f3dac0be2b7cbc8d86c"
+bytes = 842609210
+
+[[model.files]]
+name = "config.json"
+role = "config"
+sha256 = "7add7c041b53f7091e65908553af79ab3f077946e5f2312d510ae13b17c7c134"
+bytes = 160
+
+[[model.files]]
+name = "email_utils.py"
+role = "config"
+sha256 = "1b1c0a6e23251ac8cae81e723bc98a31ca5483522c742937e263c2ecee42f343"
+bytes = 3937
+
+[[model.files]]
+name = "rl_agent_api.py"
+role = "config"
+sha256 = "be3b46819c9999c3ef88e0f2ecf6d3ab1cdfed1d9a8b466fc89811e34d44031b"
+bytes = 4732
+
+[[model.files]]
+name = "rl_agent_config.json"
+role = "config"
+sha256 = "ae287b56bbcf5f8c4f4541ae9dfd00c914c4c48b940b8398c3058af37ba92bbd"
+bytes = 745
+
+[[model.files]]
+name = "rl_common.py"
+role = "config"
+sha256 = "8d83611d480c971d640a7b7d3aa2f2219c5e8455e9cc2329fd073681bd8be23e"
+bytes = 19139
+
+[[model]]
+id = "kev-27b"
+kinds = ["decision"]
+engine = "decider"
+ram_gb = 56
+vram_gb = 49
+recommended_for = []
+license = "Apache-2.0"
+source = "jaredpalmer/kev-27b@af0e6d551bdc2cc724f3e9d7a8bee1cd4fb8f7bf"
+
+[[model.files]]
+name = "head.pt"
+role = "main"
+sha256 = "7968f17b03479c1ef9d1c0f3ab8a15e31ecb441cf40691b07ee945ab554d45ad"
+bytes = 10494335
+
+[[model.files]]
+name = "model-00001-of-00011.safetensors"
+role = "shard"
+sha256 = "d934f5d5d625a627af59f8f7deca1f915bf165050f5c55834a25080d5cd3f68a"
+bytes = 4989241624
+
+[[model.files]]
+name = "model-00002-of-00011.safetensors"
+role = "shard"
+sha256 = "983a355958ed0c1ed8eb4ef756bf8083db445da9b98447194944fba25ca91a76"
+bytes = 4996683144
+
+[[model.files]]
+name = "model-00003-of-00011.safetensors"
+role = "shard"
+sha256 = "47cf3227ae3f48b31e53200dab72ac597d79479a0dd0b742fb8e9a41e4e940e3"
+bytes = 4965246848
+
+[[model.files]]
+name = "model-00004-of-00011.safetensors"
+role = "shard"
+sha256 = "6ae162fc2aa03f04c8a9ccbcf35bf44a76d410bbc723a6d0225b520a86f02400"
+bytes = 4933767328
+
+[[model.files]]
+name = "model-00005-of-00011.safetensors"
+role = "shard"
+sha256 = "0455fa671e71b4861ca7480a25ba6f61718ce7d6bf17b121580e6cc8314c0cb3"
+bytes = 4965246880
+
+[[model.files]]
+name = "model-00006-of-00011.safetensors"
+role = "shard"
+sha256 = "91f42758762ef0f62cc18e4d968b7efda7267bbf8ae6818df16767a17bbc4c91"
+bytes = 4911731080
+
+[[model.files]]
+name = "model-00007-of-00011.safetensors"
+role = "shard"
+sha256 = "15f979818d2325cd886b022e966e7e15be179e573e8d9f78e29ae0189e304240"
+bytes = 4987283120
+
+[[model.files]]
+name = "model-00008-of-00011.safetensors"
+role = "shard"
+sha256 = "e235645cb7aa8e4d31823963cb89d52a11eaad3f4a83768f47ada686246a41bd"
+bytes = 4911731096
+
+[[model.files]]
+name = "model-00009-of-00011.safetensors"
+role = "shard"
+sha256 = "a87e281e36d15217a97a670bc58596a683978bd8a117c5d7d14d36cdf5a5c7fe"
+bytes = 4965246872
+
+[[model.files]]
+name = "model-00010-of-00011.safetensors"
+role = "shard"
+sha256 = "7a5942495d9188c030ec12a498b3c16ca6d1500d04cbc33317dd55cb8e7d3a0a"
+bytes = 4933767328
+
+[[model.files]]
+name = "model-00011-of-00011.safetensors"
+role = "shard"
+sha256 = "60ecc5aa8f4d6db13d312027e640e6a6601d09bc4812ef9fc93859fe6a73830e"
+bytes = 1689348640
+
+[[model.files]]
+name = "chat_template.jinja"
+role = "config"
+sha256 = "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041"
+bytes = 8952
+
+[[model.files]]
+name = "config.json"
+role = "config"
+sha256 = "7d2f033e87337113a7ffec63bd0c7102dd076c92beecc828e7231a1e5fdfbeb5"
+bytes = 2740
+
+[[model.files]]
+name = "interpolation.json"
+role = "config"
+sha256 = "66a9e20ee5c8eb60b68b9d91be4e8f9d804a23342785b2a4ef77559d444909d1"
+bytes = 1430
+
+[[model.files]]
+name = "model.safetensors.index.json"
+role = "config"
+sha256 = "5af6c022747934e687d7edf362de832a7fa2c82eedc36a8679495b40bb214b6f"
+bytes = 66001
+
+[[model.files]]
+name = "tokenizer.json"
+role = "config"
+sha256 = "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523"
+bytes = 19989325
+
+[[model.files]]
+name = "tokenizer_config.json"
+role = "config"
+sha256 = "9cf04fffe3d8c3b85e439fb35c7acad0761ab51c422a8c4256d9f887c3a0be7d"
+bytes = 1125

@@ -211,6 +211,7 @@ bytes = 1670410080
 # Same quant as Qwen3.6-35B-A3B: Unsloth UD-Q4_K_M plus the F16 vision projector.
 # The weights are two GGUF shards; llama.cpp loads the first and finds the second beside it.
 # Sizes and sha256 are the Hugging Face LFS oids at the pinned revision.
+# 2026-12-07 Unsloth rebuild: the first shard changed, the n-gram shard and projector did not.
 [[model]]
 id = "qwen4-35b-a3b"
 kinds = ["chat", "coding", "vision", "tools"]
@@ -218,13 +219,13 @@ ram_gb = 40
 vram_gb = 24
 recommended_for = []
 license = "Apache-2.0"
-source = "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c"
+source = "unsloth/Qwen4-35B-A3B-GGUF@252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c"
 
 [[model.files]]
 name = "Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf"
 path = "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf"
 role = "main"
-sha256 = "e726deb276e49404c7f4c9f9b095755f658504fc7a2debd81c23f50be45f7d76"
+sha256 = "d37d19099ff3c2eebc58c0bea9e0919fb4a1a4697d61e6081660762489b5f433"
 bytes = 23664328800
 
 [[model.files]]
@@ -1320,3 +1321,82 @@ name = "tokenizer_config.json"
 role = "config"
 sha256 = "9cf04fffe3d8c3b85e439fb35c7acad0761ab51c422a8c4256d9f887c3a0be7d"
 bytes = 1125
+
+# Cohere Transcribe 2.0, Apache-2.0, 2B speech model. Weights only, no sample audio.
+[[model]]
+id = "cohere-transcribe-2.0"
+kinds = ["speech"]
+engine = "transformers"
+ram_gb = 8
+vram_gb = 6
+recommended_for = []
+license = "Apache-2.0"
+source = "CohereLabs/cohere-transcribe-2.0@48365bd792a8542f8a833ee468c261106a9dc80d"
+
+[[model.files]]
+name = "alignment-tokenizer.json"
+path = "alignment_tokenizer/tokenizer.json"
+role = "config"
+sha256 = "f8cc0473d6eddf38289a2084c3a12bbf211911ff95819fe5f3ee43c113bb1587"
+bytes = 1639617
+
+[[model.files]]
+name = "alignment-tokenizer_config.json"
+path = "alignment_tokenizer/tokenizer_config.json"
+role = "config"
+sha256 = "0c661b8af99274bf302673793b8e85ae90050d330a8be42cf121f61c64c75f68"
+bytes = 269
+
+[[model.files]]
+name = "chat_template.jinja"
+role = "config"
+sha256 = "54a355aeca36937a3152140f93316847497717c68bdcbd534ec0db154812746c"
+bytes = 1921
+
+[[model.files]]
+name = "config.json"
+role = "config"
+sha256 = "ef82fbeab78cb16d616784ca68a0b718c1fefde75bb22de1703fb7a9fa006a68"
+bytes = 1938
+
+[[model.files]]
+name = "fp8_scales.safetensors"
+role = "scales"
+sha256 = "26f02a1ba8e685b6323d0baeaa712b15e2ae6630ed3c3ede747b74d77f10aa26"
+bytes = 37400
+
+[[model.files]]
+name = "generation_config.json"
+role = "config"
+sha256 = "66f1c7bee7c16a0ec29b660a9c178693aa3aebc527b5b49491eae5485f947bf4"
+bytes = 250
+
+[[model.files]]
+name = "model.safetensors"
+role = "main"
+sha256 = "fa297096a0ca09110b7d21c89a8987ed5e8bfbd377809221dd45f0da11319e30"
+bytes = 4294823566
+
+[[model.files]]
+name = "processor_config.json"
+role = "config"
+sha256 = "c6b8badb39b4621af0348edf9c2fca088ff178d8b6e664933c5023ced493b773"
+bytes = 1187
+
+[[model.files]]
+name = "special_tokens_map.json"
+role = "config"
+sha256 = "d385b32b139031cd70ae6d5010b6ad47803e4e5e672418a8e2a10353eddb09bf"
+bytes = 4086
+
+[[model.files]]
+name = "tokenizer.json"
+role = "config"
+sha256 = "e1d0e811976d86979b8d4320d26b52c626b45588b1d9bb39846613bdb054fee5"
+bytes = 1816684
+
+[[model.files]]
+name = "tokenizer_config.json"
+role = "config"
+sha256 = "9acb489676f6933e83f121cb0974d1f055b283dca5b7bf7c99cc647c7942abc3"
+bytes = 4238

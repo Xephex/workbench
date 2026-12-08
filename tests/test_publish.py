@@ -410,15 +410,16 @@ class PublishTest(unittest.TestCase):
             "qwen3-rerank-0.6b", "qwen3-rerank-4b", "qwen3-rerank-8b",
             "parakeet-tdt-0.6b-v3", "nemotron-3.5-asr-streaming",
             "nemotron-3.5-transcribe", "qwen4-35b-a3b"])
-        self.assertEqual(len(models), 48)
-        self.assertEqual(sum(len(m.files) for m in models), 135)
-        self.assertEqual(sum(f.bytes for m in models for f in m.files), 646_798_292_452)
+        self.assertEqual(len(models), 49)
+        self.assertEqual(sum(len(m.files) for m in models), 146)
+        self.assertEqual(sum(f.bytes for m in models for f in m.files), 651_096_623_608)
         self.assertEqual(models[11].id, "lfm2-350m")
         self.assertEqual(models[11].license, "LFM-1.0")
         self.assertIn("Liquid AI", models[11].attribution)
-        self.assertEqual(models[-1].id, "kev-27b")
-        self.assertEqual(models[-1].engine, "decider")
+        self.assertEqual(models[-1].id, "cohere-transcribe-2.0")
+        self.assertEqual(models[-1].engine, "transformers")
         by_id = {m.id: m for m in models}
+        self.assertEqual(by_id["kev-27b"].engine, "decider")
         self.assertEqual(by_id["qwen3-rerank-0.6b"].source,
                          "ggml-org/Qwen3-Reranker-0.6B-Q8_0-GGUF@a02f48bb4f057028298c21fa033da2b30d7742d5")
         self.assertEqual(by_id["qwen3-rerank-0.6b"].recommended_for, ("cpu", "gpu-8"))
